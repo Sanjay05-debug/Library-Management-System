@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Library Reports</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .back-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Library Reports</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Books</h3>
+            <h2 th:text="${totalBooks}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Members</h3>
+            <h2 th:text="${totalMembers}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Issued Books</h3>
+            <h2 th:text="${issuedBooks}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Returned Books</h3>
+            <h2 th:text="${returnedBooks}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Overdue Books</h3>
+            <h2 th:text="${overdueBooks}">0</h2>
+        </div>
+
+    </div>
+
+    <br>
+
+
+    <h2>Book Issue Details</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Book Name</th>
+            <th>Student Name</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="issue : ${allIssues}">
+            <td th:text="${issue.book.title}"></td>
+            <td th:text="${issue.studentName}"></td>
+            <td th:text="${issue.issueDate}"></td>
+            <td th:text="${issue.dueDate}"></td>
+            <td th:text="${issue.returned ? 'Returned' : 'Issued'}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+
+    <a href="/dashboard" class="back-btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

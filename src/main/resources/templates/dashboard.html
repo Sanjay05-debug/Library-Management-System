@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f5f6fa;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 230px;
+            min-height: 100vh;
+            background: #12345b;
+            color: white;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 21px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #159bd1;
+        }
+
+        /* LOGOUT */
+
+        .logout-form {
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            background: #e53935;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #b71c1c;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #26364a;
+            font-size: 25px;
+        }
+
+        .header p {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        /* SUMMARY CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            padding: 22px;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card h1 {
+            font-size: 30px;
+        }
+
+        .blue {
+            background: #22a6df;
+        }
+
+        .green {
+            background: #28a745;
+        }
+
+        .orange {
+            background: #f39c12;
+        }
+
+        .purple {
+            background: #8e44ad;
+        }
+
+        /* STATISTICS AND QUICK ACTIONS */
+
+        .dashboard-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+            align-items: stretch;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            min-width: 0;
+        }
+
+        .section h2 {
+            color: #26364a;
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+
+        /* LIBRARY STATISTICS */
+
+        .stat-item {
+            padding: 15px 12px;
+            margin-bottom: 15px;
+            background: #f5f8fc;
+            border-radius: 6px;
+            color: #444;
+        }
+
+        .stat-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .stat-count {
+            font-size: 20px;
+            color: #26364a;
+        }
+
+        .stat-bar {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .stat-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .stat-blue {
+            background: #22a6df;
+        }
+
+        .stat-green {
+            background: #28a745;
+        }
+
+        .stat-orange {
+            background: #f39c12;
+        }
+
+        /* QUICK ACTION BUTTONS */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .action {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+            padding: 25px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .action:hover {
+            opacity: 0.85;
+            transform: translateY(-4px);
+        }
+
+        .action-blue {
+            background: #22a6df;
+        }
+
+        .action-green {
+            background: #28a745;
+        }
+
+        .action-yellow {
+            background: #f4c430;
+        }
+
+        .action-red {
+            background: #e74c3c;
+        }
+
+        /* RECENT ACTIVITIES */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+
+        th {
+            background: #edf4fa;
+            color: #26364a;
+        }
+
+        td {
+            color: #555;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .logout-form {
+                margin-top: 10px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .dashboard-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                gap: 12px;
+            }
+
+            .action {
+                min-height: 85px;
+                font-size: 14px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>📚 Library Management System</h2>
+
+    <a th:href="@{/dashboard}" class="active">🏠 Dashboard</a>
+
+    <a th:href="@{/books}">📖 Books</a>
+
+    <a th:href="@{/members}">👥 Members</a>
+
+    <a th:href="@{/issues}">📋 Issue & Return Books</a>
+
+    <a th:href="@{/reports}">📊 Reports</a>
+
+    <form class="logout-form" th:action="@{/logout}" method="post">
+
+        <button type="submit" class="logout-btn">
+            🚪 Logout
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- MAIN DASHBOARD -->
+
+<div class="main">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>Welcome to Library Management System!</h1>
+
+        <p>Manage your library activities easily.</p>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="cards">
+
+        <div class="card blue">
+            <h3>📚 Total Books</h3>
+            <h1 th:text="${totalBooks}">0</h1>
+        </div>
+
+        <div class="card green">
+            <h3>👥 Total Members</h3>
+            <h1 th:text="${totalMembers}">0</h1>
+        </div>
+
+        <div class="card orange">
+            <h3>📖 Issued Books</h3>
+            <h1 th:text="${issuedBooks}">0</h1>
+        </div>
+
+        <div class="card purple">
+            <h3>⏰ Overdue Books</h3>
+            <h1 th:text="${overdueBooks}">0</h1>
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS + QUICK ACTIONS -->
+
+    <div class="dashboard-row">
+
+        <!-- LIBRARY STATISTICS -->
+
+        <div class="section">
+
+            <h2>📊 Library Statistics</h2>
+
+            <div class="stat-item">
+
+                <div class="stat-heading">
+                    <span>📚 Total Books</span>
+                    <span class="stat-count" th:text="${totalBooks}">0</span>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-fill stat-blue"
+                         th:style="'width:' + ${booksPercentage} + '%'">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="stat-item">
+
+                <div class="stat-heading">
+                    <span>👥 Total Members</span>
+                    <span class="stat-count" th:text="${totalMembers}">0</span>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-fill stat-green"
+                         th:style="'width:' + ${membersPercentage} + '%'">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="stat-item">
+
+                <div class="stat-heading">
+                    <span>📖 Issued Books</span>
+                    <span class="stat-count" th:text="${issuedBooks}">0</span>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-fill stat-orange"
+                         th:style="'width:' + ${issuedPercentage} + '%'">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="section">
+
+            <h2>⚡ Quick Actions</h2>
+
+            <div class="quick-actions">
+
+                <a class="action action-blue" th:href="@{/books}">
+                    📚 View Books
+                </a>
+
+                <a class="action action-green" th:href="@{/members}">
+                    👥 View Members
+                </a>
+
+                <a class="action action-yellow" th:href="@{/issues}">
+                    📖 Issue Book
+                </a>
+
+                <a class="action action-red" th:href="@{/reports}">
+                    📊 View Reports
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT ACTIVITIES -->
+
+    <div class="section">
+
+        <h2>🕒 Recent Book Activities</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Issue ID</th>
+                    <th>Book Name</th>
+                    <th>Student Name</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="issue : ${recentActivities}">
+
+                    <td th:text="${issue.id}"></td>
+                    <td th:text="${issue.book.title}"></td>
+                    <td th:text="${issue.studentName}"></td>
+                    <td th:text="${issue.issueDate}"></td>
+                    <td th:text="${issue.dueDate}"></td>
+                    <td th:text="${issue.returned ? 'Returned' : 'Issued'}"></td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(recentActivities)}">
+                    <td colspan="6" style="text-align:center;">
+                        No recent activities found
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

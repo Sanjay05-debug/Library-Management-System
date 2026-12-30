@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Book</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5fb;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        input {
+            display: block;
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 0;
+            margin-left: 10px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+        .update-btn {
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #15803d;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Book Details</h1>
+
+    <form th:action="@{/books/update/{id}(id=${book.id})}"
+          th:object="${book}"
+          method="post">
+
+        <input type="text"
+               th:field="*{title}"
+               placeholder="Book Name"
+               required>
+
+        <input type="text"
+               th:field="*{author}"
+               placeholder="Author Name"
+               required>
+
+        <input type="text"
+               th:field="*{category}"
+               placeholder="Category"
+               required>
+
+        <button type="submit" class="update-btn">Update Book</button>
+
+        <a href="/books" class="back-btn">Back to Books</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

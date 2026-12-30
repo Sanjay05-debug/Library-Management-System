@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Member</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            padding: 40px;
+            color: #263247;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #263b5e;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-left: 10px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .update-btn {
+            background: #16a34a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #15803d;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Member</h1>
+
+    <form th:action="@{/members/update/{id}(id=${member.id})}"
+          th:object="${member}"
+          method="post">
+
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Member Name"
+               required>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Email Address"
+               required>
+
+        <input type="text"
+               th:field="*{phone}"
+               placeholder="Phone Number"
+               required>
+
+        <input type="text"
+               th:field="*{department}"
+               placeholder="Department"
+               required>
+
+        <button type="submit" class="update-btn">Update Member</button>
+
+        <a href="/members" class="back-btn">Back to Members</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
